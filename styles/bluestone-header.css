@@ -140,7 +140,7 @@
 .main-menu {
   background: #272b65;
   width: 100%;
-  font-family: Muli, Arial, sans-serif;
+  font-family: var(--font-mulish), Arial, sans-serif;
   font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 1px;

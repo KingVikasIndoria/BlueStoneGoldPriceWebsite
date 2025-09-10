@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import React, { useState } from 'react';
+import Head from 'next/head';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
@@ -8,7 +9,7 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 import GoldPriceBannerComponent from '../../components/GoldPriceBannerComponent';
 import Last10DaysTable from '../../components/Last10DaysTable';
 import InterlinkingLinks from '../../components/InterlinkingLinks';
-import { cityBelongsToState, citySlug } from '../../lib/geo';
+import { cityBelongsToState, citySlug, stateSlug } from '../../lib/geo';
 import GoldCalculator from '../../components/GoldCalculator';
 import NearbyCities from '../../components/NearbyCities';
 import FAQAccordion from '../../components/FAQAccordion';
@@ -43,6 +44,50 @@ export default function CityPage({ city, state, last10, latest22k, latest24k, se
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: '#F0F0F0' }}>
+      <Head>
+        <title>{`Gold Rate in ${city} Today | 22K & 24K Gold Price [${new Date().toLocaleDateString('en-GB')}]`}</title>
+        <meta
+          name="description"
+          content={`Live gold rate in ${city}${state ? `, ${state}` : ''} for 22K & 24K gold. Check today’s price per gram with daily updates.`}
+        />
+        <link rel="canonical" href={`https://your-domain.com/cities/${citySlug(city)}`} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://your-domain.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Gold Rate India",
+                  "item": "https://your-domain.com/gold-rates"
+                },
+                ...(state ? [{
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": `Gold Rate in ${state}`,
+                  "item": `https://your-domain.com/states/${stateSlug(state)}`
+                }] : []),
+                {
+                  "@type": "ListItem",
+                  "position": state ? 4 : 3,
+                  "name": `Gold Rate in ${city}`,
+                  "item": `https://your-domain.com/cities/${citySlug(city)}`
+                }
+              ]
+            })
+          }}
+          key="breadcrumb-schema-city"
+        />
+      </Head>
       <header className="sticky top-0 z-50 bg-white shadow-md border-b border-blue-200">
         <Header />
       </header>
@@ -464,7 +509,7 @@ export default function CityPage({ city, state, last10, latest22k, latest24k, se
 
         {/* FAQ */}
         <div className="w-full px-0 lg:px-0 py-1 lg:py-2">
-          <FAQAccordion cityName={city} price22k={latest22k} price24k={latest24k} />
+          <FAQAccordion cityName={city} stateName={state || undefined} price22k={latest22k} price24k={latest24k} />
         </div>
       </main>
 

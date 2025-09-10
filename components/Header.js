@@ -2,28 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function Header() {
   const iframeRef = useRef(null);
-  const [src, setSrc] = useState('');
-  const [mounted, setMounted] = useState(false);
+  const [src, setSrc] = useState('/header/header.html');
+  const [version] = useState(() => Date.now());
 
   useEffect(() => {
-    setMounted(true);
-
-    let resizeObserver = null;
-    let resizeTimer = null;
-
     function updateHeight() {
       const iframe = iframeRef.current;
       if (!iframe) return;
       try {
         const doc = iframe.contentWindow?.document;
         if (!doc) return;
+        // Ensure "Locate Our Store" redirects to the desired URL in top window
         try {
           const storeLink = doc.querySelector('.store-block .c-link');
           if (storeLink && !storeLink.getAttribute('data-bound')) {
             storeLink.setAttribute('data-bound', '1');
             storeLink.setAttribute('role', 'link');
             storeLink.style.cursor = 'pointer';
-            try { storeLink.removeAttribute('onclick'); } catch (_) {}
             storeLink.addEventListener('click', function (e) {
               e.preventDefault();
               try {
@@ -37,59 +32,38 @@ export default function Header() {
               }
             });
           }
-        } catch (_) {}
-        const headerEl = doc.querySelector('header') || doc.body;
-        const h = (headerEl && headerEl.offsetHeight) || 120;
+        } catch (_) {
+          // ignore
+        }
+        const headerEl = doc.querySelector('header');
+        const h = (headerEl && headerEl.offsetHeight) || (doc.body && doc.body.offsetHeight) || 120;
         iframe.style.height = `${h}px`;
-      } catch (_) {}
+      } catch (_) {
+        // cross-origin safety (shouldn't happen for /public assets)
+      }
     }
 
     function chooseSrc() {
       const isMobile = typeof window !== 'undefined' && window.innerWidth <= 425;
-      setSrc(isMobile ? '/header/header-mobile.html' : '/header/header.html');
-    }
-
-    function bindObservers() {
-      const iframe = iframeRef.current;
-      if (!iframe) return;
-      try {
-        const doc = iframe.contentWindow?.document;
-        if (!doc) return;
-        const target = doc.querySelector('header') || doc.body;
-        if (target && 'ResizeObserver' in window) {
-          resizeObserver = new ResizeObserver(() => updateHeight());
-          resizeObserver.observe(target);
-        }
-      } catch (_) {}
-      updateHeight();
+      const base = isMobile ? '/header/header-mobile.html' : '/header/header.html';
+      setSrc(`${base}?v=${version}`);
     }
 
     const iframe = iframeRef.current;
-    if (iframe) iframe.addEventListener('load', bindObservers);
-
+    if (iframe) {
+      iframe.addEventListener('load', updateHeight);
+    }
+    const interval = setInterval(updateHeight, 500);
     chooseSrc();
-
-    const onResize = () => {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        chooseSrc();
-        updateHeight();
-      }, 150);
-    };
+    const onResize = () => { chooseSrc(); updateHeight(); };
     window.addEventListener('resize', onResize);
 
     return () => {
-      if (iframe) iframe.removeEventListener('load', bindObservers);
-      if (resizeObserver) resizeObserver.disconnect();
-      if (resizeTimer) clearTimeout(resizeTimer);
+      if (iframe) iframe.removeEventListener('load', updateHeight);
+      clearInterval(interval);
       window.removeEventListener('resize', onResize);
     };
   }, []);
-
-  if (!mounted || !src) {
-    // Avoid desktop-first flash; reserve space to prevent layout shift
-    return <div style={{ width: '100%', height: 64 }} />;
-  }
 
   return (
     <iframe
@@ -106,7 +80,6 @@ export default function Header() {
       }}
       scrolling="no"
       title="BlueStone Header"
-      loading="eager"
     />
   );
 }

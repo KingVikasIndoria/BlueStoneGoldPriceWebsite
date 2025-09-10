@@ -4,8 +4,23 @@ export default function Footer() {
   const iframeRef = useRef(null);
   const [src, setSrc] = useState('/footer/footer.html');
   const [version] = useState(() => Date.now());
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const updateIsMobile = () => {
+      try {
+        setIsMobile(typeof window !== 'undefined' && window.innerWidth <= 425);
+      } catch (_) {
+        setIsMobile(false);
+      }
+    };
+    updateIsMobile();
+    window.addEventListener('resize', updateIsMobile);
+    return () => window.removeEventListener('resize', updateIsMobile);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return; // skip all sizing logic on mobile
     function fitAndSize() {
       const iframe = iframeRef.current;
       if (!iframe) return;
@@ -52,22 +67,26 @@ export default function Footer() {
       clearInterval(interval);
       window.removeEventListener('resize', fitAndSize);
     };
-  }, [version]);
+  }, [version, isMobile]);
+
+  if (isMobile) return null;
 
   return (
-    <iframe
-      ref={iframeRef}
-      src={src}
-      style={{
-        width: '100%',
-        height: '250px',
-        border: 'none',
-        display: 'block',
-        overflow: 'hidden',
-      }}
-      scrolling="no"
-      title="BlueStone Footer"
-    />
+    <div className="max-[425px]:hidden">
+      <iframe
+        ref={iframeRef}
+        src={src}
+        style={{
+          width: '100%',
+          height: '250px',
+          border: 'none',
+          display: 'block',
+          overflow: 'hidden',
+        }}
+        scrolling="no"
+        title="BlueStone Footer"
+      />
+    </div>
   );
 }
 

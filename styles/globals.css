@@ -4,11 +4,19 @@
 
 @layer base {
   html {
-    font-family: system-ui, sans-serif;
+    font-family: var(--font-mulish), system-ui, sans-serif;
   }
   
   body {
     @apply text-gray-900 bg-gray-50;
+  }
+
+  /* Typography pairing: Domine for content and headings */
+  h1, h2, h3, h4, h5, h6,
+  .rich-content p,
+  .content p,
+  .info-card p {
+    font-family: var(--font-domine), Georgia, serif;
   }
 
   /* Global rectangle inputs (override any rounded classes) */

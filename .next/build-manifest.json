@@ -26,11 +26,6 @@
       "static/chunks/webpack.js",
       "static/chunks/main.js",
       "static/chunks/pages/cities/[city].js"
-    ],
-    "/states/[state]": [
-      "static/chunks/webpack.js",
-      "static/chunks/main.js",
-      "static/chunks/pages/states/[state].js"
     ]
   },
   "ampFirstPages": []

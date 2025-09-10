@@ -43,5 +43,23 @@
     "currency": "INR",
     "unit": "1 Gram",
     "status_code": 200
+  },
+  {
+    "date": "2025-09-04",
+    "timestamp": "2025-09-04T18:12:39.508024",
+    "22k": 9860.0,
+    "24k": 10353.0,
+    "currency": "INR",
+    "unit": "1 Gram",
+    "status_code": 200
+  },
+  {
+    "date": "2025-09-08",
+    "timestamp": "2025-09-08T17:39:39.634766",
+    "22k": 9999.99,
+    "24k": 10500.0,
+    "currency": "INR",
+    "unit": "1 Gram",
+    "status_code": 200
   }
 ]

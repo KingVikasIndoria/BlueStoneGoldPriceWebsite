@@ -4,6 +4,7 @@ import Head from 'next/head';
 
 interface FAQAccordionProps {
   cityName: string;
+  stateName?: string;
   price22k?: number;
   price24k?: number;
 }
@@ -13,7 +14,11 @@ function formatINR(n?: number) {
   return '₹' + n.toLocaleString('en-IN');
 }
 
-const buildFaqs = (city: string, p22?: number, p24?: number) => [
+const buildFaqs = (city: string, state?: string, p22?: number, p24?: number) => [
+  {
+    question: `What is the gold rate today in ${city}${state ? `, ${state}` : ''}?`,
+    answer: `The gold rate in ${city}${state ? `, ${state}` : ''} today is ${formatINR(p22)} per gram for 22K and ${formatINR(p24)} per gram for 24K gold. Prices are updated daily.`
+  },
   {
     question: `What is today’s gold rate in ${city} for 24K?`,
     answer: `Based on international trends and local demand, the gold rate changes daily. Gold Price in ${city} for 24k is ${formatINR(p24)}.`
@@ -60,9 +65,9 @@ const buildFaqs = (city: string, p22?: number, p24?: number) => [
   }
 ];
 
-const TempFAQAccordion = ({ cityName, price22k, price24k }: FAQAccordionProps) => {
+const TempFAQAccordion = ({ cityName, stateName, price22k, price24k }: FAQAccordionProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const faqs = useMemo(() => buildFaqs(cityName, price22k, price24k), [cityName, price22k, price24k]);
+  const faqs = useMemo(() => buildFaqs(cityName, stateName, price22k, price24k), [cityName, stateName, price22k, price24k]);
 
   const faqSchema = useMemo(() => ({
     "@context": "https://schema.org",

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -35,6 +36,13 @@ export default function HomePage({ delhi22k, delhi24k }: HomeProps) {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: '#F0F0F0' }}>
+      <Head>
+        <title>Gold Rate Today in India | 22K & 24K Gold Price Per Gram</title>
+        <meta
+          name="description"
+          content="Check today’s gold rate in India. Get live 22K and 24K gold price per gram updated daily across major cities. Reliable and accurate data."
+        />
+      </Head>
       <header className="sticky top-0 z-50 bg-white shadow-md border-b border-blue-200">
         <Header />
       </header>

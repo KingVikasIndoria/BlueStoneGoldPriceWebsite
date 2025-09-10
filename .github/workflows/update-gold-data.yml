@@ -1,0 +1,78 @@
+name: Update gold city data daily
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 00:00 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Preflight checks
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: |
+          echo "Python version: $(python --version)"
+          echo "PWD: $(pwd)"
+          echo "Listing repo root:" && ls -la
+          test -f cities_list.txt && echo "Found cities_list.txt" || (echo "cities_list.txt NOT FOUND" && exit 1)
+          if [ -z "$RAPIDAPI_KEY" ]; then
+            echo "ERROR: RAPIDAPI_KEY is not set in repository secrets" && exit 1
+          else
+            echo "RAPIDAPI_KEY present (length: ${#RAPIDAPI_KEY})"
+          fi
+
+      - name: Run fetch script
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: |
+          set -e
+          python Python_Scripts/fetch_all_cities_today.py
+
+      - name: Show git status and diff
+        run: |
+          git status
+          git diff --name-only data/cities/ || true
+
+      - name: Configure Git user
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit and push changes if any
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git add data/cities/*.json
+            git commit -m "chore(data): daily city prices update [skip ci]"
+            git push
+            echo "Changes committed and pushed."
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Trigger Netlify build (if hook provided)
+        if: always()
+        env:
+          NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+        run: |
+          if [ -n "$NETLIFY_BUILD_HOOK_URL" ]; then
+            echo "Triggering Netlify build..."
+            curl -s -X POST -d '{}' "$NETLIFY_BUILD_HOOK_URL" || true
+          else
+            echo "NETLIFY_BUILD_HOOK_URL not set; skipping Netlify trigger."
+          fi
+

@@ -2,8 +2,5 @@
   "/_app": "pages/_app.js",
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
-  "/404": "pages/404.js",
-  "/gold-rates": "pages/gold-rates.js",
-  "/states/[state]": "pages/states/[state].js",
   "/cities/[city]": "pages/cities/[city].js"
 }
