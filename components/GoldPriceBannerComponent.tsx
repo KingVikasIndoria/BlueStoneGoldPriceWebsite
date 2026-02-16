@@ -324,7 +324,7 @@ const GoldPriceBannerComponent: React.FC<GoldPriceBannerProps> = ({ mobileStyle 
               <input type="hidden" name="status" value="Active" />
               <p className="hidden">
                 <label>
-                  Don’t fill this out if you're human:
+                  Don't fill this out if you're human:
                   <input name="bot-field" />
                 </label>
               </p>
@@ -432,4 +432,4 @@ const GoldPriceBannerComponent: React.FC<GoldPriceBannerProps> = ({ mobileStyle 
   );
 };
 
-export default GoldPriceBannerComponent; 
+export default GoldPriceBannerComponent;

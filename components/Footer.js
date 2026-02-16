@@ -4,23 +4,26 @@ export default function Footer() {
   const iframeRef = useRef(null);
   const [src, setSrc] = useState('/footer/footer.html');
   const [version] = useState(() => Date.now());
-  const [isMobile, setIsMobile] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
+  // Hide footer on small screens (<= 425px) across the site
   useEffect(() => {
-    const updateIsMobile = () => {
+    function updateVisibility() {
       try {
-        setIsMobile(typeof window !== 'undefined' && window.innerWidth <= 425);
+        setIsVisible(window.innerWidth > 425);
       } catch (_) {
-        setIsMobile(false);
+        setIsVisible(false);
       }
+    }
+    updateVisibility();
+    window.addEventListener('resize', updateVisibility);
+    return () => {
+      window.removeEventListener('resize', updateVisibility);
     };
-    updateIsMobile();
-    window.addEventListener('resize', updateIsMobile);
-    return () => window.removeEventListener('resize', updateIsMobile);
   }, []);
 
   useEffect(() => {
-    if (isMobile) return; // skip all sizing logic on mobile
+    if (!isVisible) return;
     function fitAndSize() {
       const iframe = iframeRef.current;
       if (!iframe) return;
@@ -67,26 +70,24 @@ export default function Footer() {
       clearInterval(interval);
       window.removeEventListener('resize', fitAndSize);
     };
-  }, [version, isMobile]);
+  }, [version, isVisible]);
 
-  if (isMobile) return null;
+  if (!isVisible) return null;
 
   return (
-    <div className="max-[425px]:hidden">
-      <iframe
-        ref={iframeRef}
-        src={src}
-        style={{
-          width: '100%',
-          height: '250px',
-          border: 'none',
-          display: 'block',
-          overflow: 'hidden',
-        }}
-        scrolling="no"
-        title="BlueStone Footer"
-      />
-    </div>
+    <iframe
+      ref={iframeRef}
+      src={src}
+      style={{
+        width: '100%',
+        height: '250px',
+        border: 'none',
+        display: 'block',
+        overflow: 'hidden',
+      }}
+      scrolling="no"
+      title="BlueStone Footer"
+    />
   );
 }
 

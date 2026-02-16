@@ -36,18 +36,16 @@ export default function HomePage({ delhi22k, delhi24k }: HomeProps) {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: '#F0F0F0' }}>
-      <Head>
-        <title>Gold Rate Today in India | 22K & 24K Gold Price Per Gram</title>
-        <meta
-          name="description"
-          content="Check today’s gold rate in India. Get live 22K and 24K gold price per gram updated daily across major cities. Reliable and accurate data."
-        />
-      </Head>
       <header className="sticky top-0 z-50 bg-white shadow-md border-b border-blue-200">
         <Header />
       </header>
 
       <main className="flex-1 p-1 lg:p-4 space-y-2">
+        <Head>
+          <title>Gold Rate Today in India | 22K &amp; 24K Gold Price Per Gram</title>
+          <meta name="description" content="Check today’s gold rate in India. Get live 22K and 24K gold price per gram updated daily across major cities. Reliable and accurate data." />
+          <link rel="canonical" href="/gold-rates" />
+        </Head>
         <Breadcrumbs items={[{ label: 'Home' }]} />
 
         {/* Quick Navigator - first */}
@@ -55,10 +53,10 @@ export default function HomePage({ delhi22k, delhi24k }: HomeProps) {
           <h2 className="text-blue-900 font-bold text-base lg:text-lg mb-3">Find Gold Rates by State or City</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="bg-blue-50 border border-blue-100 rounded-lg p-3">
-              <label className="block text-blue-900 text-sm font-semibold mb-1">Select a State</label>
-              <div className="flex gap-2">
+              <label className="block text-blue-900 text-sm font-semibold mb-1 font-ui">Select a State</label>
+              <div className="flex flex-col sm:flex-row gap-2">
                 <select
-                  className="flex-1 border border-blue-900 focus:ring-2 focus:ring-blue-900 focus:border-blue-900 rounded px-2 py-2 text-sm text-blue-900 bg-white"
+                  className="flex-1 min-w-0 w-full border border-blue-900 focus:ring-2 focus:ring-blue-900 focus:border-blue-900 rounded px-2 py-2 text-sm text-blue-900 bg-white font-ui"
                   value={stateSel}
                   onChange={(e) => { setStateSel(e.target.value); setCitySel(''); }}
                 >
@@ -68,7 +66,7 @@ export default function HomePage({ delhi22k, delhi24k }: HomeProps) {
                   ))}
                 </select>
                 <button
-                  className="px-3 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 disabled:opacity-60 text-sm"
+                  className="px-3 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 disabled:opacity-60 text-sm w-full sm:w-auto whitespace-nowrap font-ui"
                   style={{ backgroundColor: '#082c5c' }}
                   onClick={handleGoState}
                   disabled={!stateSel}
@@ -78,10 +76,10 @@ export default function HomePage({ delhi22k, delhi24k }: HomeProps) {
               </div>
             </div>
             <div className="bg-blue-50 border border-blue-100 rounded-lg p-3">
-              <label className="block text-blue-900 text-sm font-semibold mb-1">Select a City</label>
-              <div className="flex gap-2">
+              <label className="block text-blue-900 text-sm font-semibold mb-1 font-ui">Select a City</label>
+              <div className="flex flex-col sm:flex-row gap-2">
                 <select
-                  className="flex-1 border border-blue-900 focus:ring-2 focus:ring-blue-900 focus:border-blue-900 rounded px-2 py-2 text-sm text-blue-900 bg-white"
+                  className="flex-1 min-w-0 w-full border border-blue-900 focus:ring-2 focus:ring-blue-900 focus:border-blue-900 rounded px-2 py-2 text-sm text-blue-900 bg-white font-ui"
                   value={citySel}
                   onChange={(e) => setCitySel(e.target.value)}
                   disabled={!stateSel}
@@ -92,7 +90,7 @@ export default function HomePage({ delhi22k, delhi24k }: HomeProps) {
                   ))}
                 </select>
                 <button
-                  className="px-3 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 disabled:opacity-60 text-sm"
+                  className="px-3 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 disabled:opacity-60 text-sm w-full sm:w-auto whitespace-nowrap font-ui"
                   style={{ backgroundColor: '#082c5c' }}
                   onClick={handleGoCity}
                   disabled={!citySel}

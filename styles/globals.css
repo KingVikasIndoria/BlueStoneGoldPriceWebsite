@@ -4,19 +4,16 @@
 
 @layer base {
   html {
-    font-family: var(--font-mulish), system-ui, sans-serif;
+    font-family: 'Domine', ui-serif, Georgia, serif;
   }
   
   body {
     @apply text-gray-900 bg-gray-50;
   }
 
-  /* Typography pairing: Domine for content and headings */
-  h1, h2, h3, h4, h5, h6,
-  .rich-content p,
-  .content p,
-  .info-card p {
-    font-family: var(--font-domine), Georgia, serif;
+  /* UI elements default to Mulish for clearer menus/labels */
+  nav, header, footer, button, input, select, textarea, label, small, .ui-text, .ui, .menu, .navbar {
+    font-family: 'Mulish', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
   }
 
   /* Global rectangle inputs (override any rounded classes) */

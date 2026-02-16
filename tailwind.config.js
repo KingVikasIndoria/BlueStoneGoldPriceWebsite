@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        ui: ['\"Mulish\"', 'Mulish', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
+        content: ['\"Domine\"', 'Domine', 'ui-serif', 'Georgia', 'serif'],
+      },
       colors: {
         gold: {
           50: '#fffbeb',

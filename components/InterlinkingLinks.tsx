@@ -26,9 +26,9 @@ const states = [
 
 const InterlinkingLinks = () => {
   return (
-    <section className="flex-1 p-1 lg:p-4 space-y-0.5 lg:space-y-2 text-[12px] lg:text-[15px]" style={{ fontFamily: 'var(--font-mulish), Arial, sans-serif' }}>
+    <section className="flex-1 py-0 lg:py-0 px-1 lg:px-4 space-y-0.5 lg:space-y-2 text-[12px] lg:text-[14px] font-ui">
       <div className="info-card bg-white rounded-xl border border-blue-100 shadow p-3 lg:p-4">
-        <h3 className="text-blue-900 font-bold text-[13px] lg:text-[16px] mb-3">Gold Rate in Metro Cities</h3>
+        <h3 className="text-blue-900 font-bold text-[11px] lg:text-[13px] mb-3 font-content">Gold Rate in Metro Cities</h3>
         <div className="space-y-4">
           {/* Metro cities */}
           <div>
@@ -43,7 +43,7 @@ const InterlinkingLinks = () => {
 
           {/* Other capitals */}
           <div>
-            <h3 className="text-blue-900 font-bold text-[13px] lg:text-[16px] mb-3">Gold Rate in Other Capitals</h3>
+            <h3 className="text-blue-900 font-bold text-[11px] lg:text-[13px] mb-3 font-content">Gold Rate in Other Capitals</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
               {otherCapitals.map((c) => (
                 <Link key={c} href={`/gold-rates/${cityToSlug(c)}.html`} className="text-blue-700 hover:text-blue-900 no-underline hover:no-underline" style={{ textDecoration: 'none', borderBottom: 'none' }}>
@@ -55,7 +55,7 @@ const InterlinkingLinks = () => {
 
           {/* Other major cities */}
           <div>
-            <h3 className="text-blue-900 font-bold text-[13px] lg:text-[16px] mb-3">Gold Rate in Other Major Cities</h3>
+            <h3 className="text-blue-900 font-bold text-[11px] lg:text-[13px] mb-3 font-content">Gold Rate in Other Major Cities</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
               {otherMajorCities.map((c) => (
                 <Link key={c} href={`/gold-rates/${cityToSlug(c)}.html`} className="text-blue-700 hover:text-blue-900 no-underline hover:no-underline" style={{ textDecoration: 'none', borderBottom: 'none' }}>
@@ -67,7 +67,7 @@ const InterlinkingLinks = () => {
 
           {/* States */}
           <div>
-            <h3 className="text-blue-900 font-bold text-[13px] lg:text-[16px] mb-3">Gold Rate in States</h3>
+            <h3 className="text-blue-900 font-bold text-[11px] lg:text-[13px] mb-3 font-content">Gold Rate in States</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
               {states.map((s) => (
                 <Link key={s} href={`/gold-rate/${cityToSlug(s)}.html`} className="text-blue-700 hover:text-blue-900 no-underline hover:no-underline" style={{ textDecoration: 'none', borderBottom: 'none' }}>

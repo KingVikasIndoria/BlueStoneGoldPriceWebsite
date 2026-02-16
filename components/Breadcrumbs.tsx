@@ -16,7 +16,7 @@ interface BreadcrumbsProps {
 const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
   return (
     <nav aria-label="Breadcrumb" className="w-full px-2 lg:px-4 py-0">
-      <ul className="flex items-center text-[10px] lg:text-xs tracking-wide space-x-2" style={{ fontFamily: 'var(--font-montserrat), Proxima Nova, Arial, sans-serif', textTransform: 'none' }}>
+      <ul className="flex items-center text-[10px] lg:text-xs tracking-wide space-x-2 font-ui" style={{ textTransform: 'none' }}>
         {items.map((item, index) => (
           <React.Fragment key={`${item.label}-${index}`}>
             <li>

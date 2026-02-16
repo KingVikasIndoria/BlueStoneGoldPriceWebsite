@@ -43,49 +43,16 @@ export default function StatePage({ state, repCity, last10, latest22k, latest24k
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: '#F0F0F0' }}>
-      <Head>
-        <title>{`Gold Rate in ${state} Today | 22K & 24K Gold Price Per Gram [${new Date().toLocaleDateString('en-GB')}]`}</title>
-        <meta
-          name="description"
-          content={`Find today’s gold rate in ${state}. Get the latest 22K and 24K gold prices per gram updated daily. Trusted and real-time rates.`}
-        />
-        <link rel="canonical" href={`https://your-domain.com/states/${stateSlug(state)}`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "Home",
-                  "item": "https://your-domain.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": "Gold Rate India",
-                  "item": "https://your-domain.com/gold-rates"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": `Gold Rate in ${state}`,
-                  "item": `https://your-domain.com/states/${stateSlug(state)}`
-                }
-              ]
-            })
-          }}
-          key="breadcrumb-schema-state"
-        />
-      </Head>
       <header className="sticky top-0 z-50 bg-white shadow-md border-b border-blue-200">
         <Header />
       </header>
 
       <main className="flex-1 p-1 lg:p-4 space-y-0.5 lg:space-y-2">
+        <Head>
+          <title>{`Gold Rate in ${state} Today | 22K & 24K Gold Price Per Gram ${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}`}</title>
+          <meta name="description" content={`Find today’s gold rate in ${state}. Get the latest 22K and 24K gold prices per gram updated daily. Trusted and real-time rates.`} />
+          <link rel="canonical" href={`/states/${stateSlug(state)}`} />
+        </Head>
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
